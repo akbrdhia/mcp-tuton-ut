@@ -54,6 +54,26 @@ Failed calls return `isError: true` and:
 
 Raw Moodle exceptions, stack traces, debug information, usernames, and tokens are never returned.
 
+## Authentication
+
+- `ut-tuton-mcp login` prompts for a UT email or Moodle username and a hidden password.
+- The CLI exchanges those credentials at `POST /login/token.php` with service `moodle_mobile_app`.
+- Usernames and passwords are never written to disk or logs.
+- Only the returned Moodle token and site URL are stored in the user config directory with owner-only permissions.
+- `UT_MOODLE_TOKEN` and `UT_MOODLE_URL` environment variables take precedence over stored values.
+- Direct username/password exchange may fail for accounts that support browser SSO only.
+
+## Client configuration
+
+- `ut-tuton-mcp configure` detects supported clients and asks for explicit confirmation.
+- Supported clients: oh-my-pi, OpenCode, Pi, Claude Code, Cursor, and VS Code Copilot.
+- OpenCode, Pi, and Claude Code use their official registration CLI when available.
+- Other clients use native user-level JSON configuration.
+- Existing configuration files are backed up before changes.
+- Tokens are never written into MCP client configuration.
+- oh-my-pi respects `OMP_PROFILE`, `PI_PROFILE`, `PI_CONFIG_DIR`, and `PI_CODING_AGENT_DIR`.
+- Pi respects `PI_CODING_AGENT_DIR`; VS Code respects `COPILOT_HOME`; OpenCode respects `XDG_CONFIG_HOME`.
+
 ## Data rules
 
 - Moodle IDs are positive integers.
