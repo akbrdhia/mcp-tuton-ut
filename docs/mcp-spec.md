@@ -7,7 +7,6 @@
 - Transport: stdio
 - Runtime: Node.js 20 or later
 - Protocol SDK: `@modelcontextprotocol/server` v2
-- Default language: English
 
 The server is read-only. It does not expose Moodle write functions.
 

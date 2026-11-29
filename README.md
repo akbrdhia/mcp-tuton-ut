@@ -1,10 +1,8 @@
-# UT Tutorial MCP
+# Universitas Terbuka MCP (UT Tuton MCP)
 
-Read-only MCP server for Universitas Terbuka Moodle. It runs locally over stdio and exposes course, forum, assignment, grade, and calendar data. It does not modify Moodle.
+Read-only Model Context Protocol server for Universitas Terbuka (UT) Tutorial Online, also called Tuton. Connect AI clients to Moodle courses, tutorial forums, assignments, grades, and deadlines without modifying university data.
 
 ## Install
-
-After the repository is public:
 
 ```bash
 curl -fsSLo ut-install.sh \
@@ -43,7 +41,6 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1 -Source .
 ```
 
 ## Development setup
-
 
 ```bash
 npm install
